@@ -453,6 +453,18 @@
             <input id="stu-phone" type="tel" placeholder="9846XXXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <div>
+            <label for="stu-teacher" class="block text-xs font-bold text-slate-700 mb-1">ടീച്ചർ ഗ്രൂപ്പ്</label>
+            <select id="stu-teacher" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="അനുഷ">അനുഷ</option>
+              <option value="ഫസീല">ഫസീല</option>
+              <option value="ഹബീബ">ഹബീബ</option>
+              <option value="മുഹ്സിന">മുഹ്സിന</option>
+              <option value="അംജദ്">അംജദ്</option>
+              <option value="നൂറിക്ഷ">നൂറിക്ഷ</option>
+              <option value="സാജ">സാജ</option>
+            </select>
+          </div>
+          <div>
             <label for="stu-photo-input" class="block text-xs font-bold text-slate-700 mb-1">ഫോട്ടോ (ഐച്ഛികം)</label>
             <input id="stu-photo-input" type="file" accept="image/*" capture="environment" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
           </div>
@@ -463,6 +475,20 @@
             </button>
           </div>
         </form>
+      </div>
+
+      <!-- Teacher Group Filter Bar -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="user-check" class="w-4 h-4 text-emerald-600"></i>
+            <span>അധ്യാപകരുടെ ഗ്രൂപ്പുകൾ (Teacher Groups)</span>
+          </h3>
+          <span class="text-xs text-slate-500">ഓരോ അധ്യാപികയുടെയും/അധ്യാപകന്റെയും പേരിൽ ക്ലിക്ക് ചെയ്ത് അവരുടെ ഗ്രൂപ്പ് കാണാം</span>
+        </div>
+        <div id="teacher-filter-bar" class="flex flex-wrap gap-2">
+          <!-- Rendered by JS -->
+        </div>
       </div>
 
       <!-- Students Grid -->
@@ -594,7 +620,9 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'amlps_villoor_tour_v3';
+      const STORAGE_KEY = 'amlps_villoor_tour_v4';
+
+      const TEACHERS = ['അനുഷ', 'ഫസീല', 'ഹബീബ', 'മുഹ്സിന', 'അംജദ്', 'നൂറിക്ഷ', 'സാജ'];
 
       const CHECKPOINTS = [
         { name: 'എ.എം.എൽ.പി.എസ് വില്ലൂർ, കോട്ടക്കൽ', lat: 11.0016, lng: 76.0029, time: '6:00 AM / 11:00 PM' },
@@ -616,50 +644,50 @@
       ];
 
       const DEFAULT_STUDENTS = [
-        { id: 's1', slNo: 1, adNo: '4408', name: 'Zalfa Selin', parentAddress: 'Sajeer. V, Vadakkedil (H), Udaraniparamba', phone: '9539767936', boarded: false, photo: '' },
-        { id: 's2', slNo: 2, adNo: '4399', name: 'Safiya Sumbul', parentAddress: 'Suhail Ahammed, Thekkupuravan Thazhan Kunnath (H), Arichol', phone: '8113925700', boarded: false, photo: '' },
-        { id: 's3', slNo: 3, adNo: '4081', name: 'Raifa. P', parentAddress: 'Haris, Pattambi (H), Puthur (PO), Valiyaparamb', phone: '9847167830', boarded: false, photo: '' },
-        { id: 's4', slNo: 4, adNo: '4105', name: 'Sridh. K.P', parentAddress: 'Dinesh, Kuttikattuparambil (H), Villoor', phone: '8943995516', boarded: false, photo: '' },
-        { id: 's5', slNo: 5, adNo: '4407', name: 'Hayan Siraj', parentAddress: 'Sirajudheen. V, Vadakkethil (H), Valiyaparamba, Puthur', phone: '8848551529', boarded: false, photo: '' },
-        { id: 's6', slNo: 6, adNo: '4087', name: 'Hadi Mahmood', parentAddress: 'Shoukathali. T, Thoombath (H), Arichol', phone: '6282029750', boarded: false, photo: '' },
-        { id: 's7', slNo: 7, adNo: '4159', name: 'Hiba', parentAddress: 'Abdul Rahman, Valiyaparamba, Puthur (PO)', phone: '9745734768', boarded: false, photo: '' },
-        { id: 's8', slNo: 8, adNo: '4132', name: 'Anay Krishna', parentAddress: 'Sadheesh, Thoomba Kunnath (H), Othukkungal', phone: '8075487178', boarded: false, photo: '' },
-        { id: 's9', slNo: 9, adNo: '4406', name: 'Muhammed Anshad', parentAddress: 'Asif, Thettath (H), Kottakkal (PO)', phone: '7293300618', boarded: false, photo: '' },
-        { id: 's10', slNo: 10, adNo: '4136', name: 'Muhammed Sawad', parentAddress: 'Abdul Rasheed. P, Poolakkal (H), Kottakkal', phone: '9961692520', boarded: false, photo: '' },
-        { id: 's11', slNo: 11, adNo: '4140', name: 'Zamin Razan', parentAddress: 'Najmudheen. N, Nambiyadath (H), Kottakkal', phone: '9605820217', boarded: false, photo: '' },
-        { id: 's12', slNo: 12, adNo: '4109', name: 'Faiza Fathima. K', parentAddress: 'Muhammed Faisal, Koonari, Utharani', phone: '9946170817', boarded: false, photo: '' },
-        { id: 's13', slNo: 13, adNo: '4083', name: 'Akshara', parentAddress: 'Mukesh, Parambil (H), Valiyaparamb', phone: '8086901715', boarded: false, photo: '' },
-        { id: 's14', slNo: 14, adNo: '4146', name: 'Amna Fathima', parentAddress: 'Shareef, Pilakadan, Valiyaparamb, Puthur (PO)', phone: '8606580354', boarded: false, photo: '' },
-        { id: 's15', slNo: 15, adNo: '4096', name: 'Devna', parentAddress: 'Dijesh, Kilivayil, Villur, Indianoor', phone: '9633717985', boarded: false, photo: '' },
-        { id: 's16', slNo: 16, adNo: '4094', name: 'Najwa Fathima', parentAddress: 'Musthafa. M, Manjakandan (H), Arichol', phone: '9846927379', boarded: false, photo: '' },
-        { id: 's17', slNo: 17, adNo: '4108', name: 'Naila Salam', parentAddress: 'Abdu Salam, Kaithavalappil (H), Indianoor (PO)', phone: '9846355845', boarded: false, photo: '' },
-        { id: 's18', slNo: 18, adNo: '4107', name: 'Naiza Salam', parentAddress: 'Abdu Salam, Kaithavalappil (H), Indianoor (PO)', phone: '9846355845', boarded: false, photo: '' },
-        { id: 's19', slNo: 19, adNo: '4111', name: 'Farha. U', parentAddress: 'Usain, Ulladasheri (H), Villur', phone: '9895687690', boarded: false, photo: '' },
-        { id: 's20', slNo: 20, adNo: '4125', name: 'Faza Mehreen', parentAddress: 'Anwar, Kongappalli (H), Valiyaparamba', phone: '8129236042', boarded: false, photo: '' },
-        { id: 's21', slNo: 21, adNo: '4313', name: 'Fathima Najs', parentAddress: 'Abdul Jaleel, Cholappurath (H), Parappur (PO)', phone: '9526896565', boarded: false, photo: '' },
-        { id: 's22', slNo: 22, adNo: '4091', name: 'Fathima Faiha. E.P', parentAddress: 'Muhammed Hayath, Ekramnapparambil, Valiyaparamba', phone: '9544999627', boarded: false, photo: '' },
-        { id: 's23', slNo: 23, adNo: '4122', name: 'Fathima Faiha. K', parentAddress: 'Fallu. K, Kundil (H), Valiyaparamba', phone: '9562353551', boarded: false, photo: '' },
-        { id: 's24', slNo: 24, adNo: '4221', name: 'Fathima Razana', parentAddress: 'Jaleel. A, Angathil (H), Palladi, Mankada', phone: '9744014310', boarded: false, photo: '' },
-        { id: 's25', slNo: 25, adNo: '4314', name: 'Ridha Fathima', parentAddress: 'Rashid. PK, Poolakkundan (H), Villur', phone: '8606129049', boarded: false, photo: '' },
-        { id: 's26', slNo: 26, adNo: '4116', name: 'Adil Ameen', parentAddress: 'Muneer. P, Pulikkal (H), Villur', phone: '9744243026', boarded: false, photo: '' },
-        { id: 's27', slNo: 27, adNo: '4119', name: 'Aryan. C', parentAddress: 'Shaji. C, Chalil (H), Villur', phone: '9048823016', boarded: false, photo: '' },
-        { id: 's28', slNo: 28, adNo: '4133', name: 'Muhammed Ashmal. M.P', parentAddress: 'Ashraf. MP, Maniparamban (H), Valiyaparamb', phone: '6238578394', boarded: false, photo: '' },
-        { id: 's29', slNo: 29, adNo: '4078', name: 'Muhammed Asmal', parentAddress: 'Alavikkutty. K, Kongappalli (H), Puthur (PO)', phone: '9995095020', boarded: false, photo: '' },
-        { id: 's30', slNo: 30, adNo: '4098', name: 'Muhammed Adham', parentAddress: 'Abdul Salam. K, Karuvakkottil (H), Arichol, Puthur (PO)', phone: '9895200007', boarded: false, photo: '' },
-        { id: 's31', slNo: 31, adNo: '4113', name: 'Muhammed Zayan. K.V', parentAddress: 'Muhammed Rafi, Kaithavalappil (H), Villur, Indianoor (PO)', phone: '8893001007', boarded: false, photo: '' },
-        { id: 's32', slNo: 32, adNo: '4143', name: 'Muhammed Shaheem. O.P', parentAddress: 'Shihab. OP, Odayappuram, Villur, Indianoor', phone: '9567050655', boarded: false, photo: '' },
-        { id: 's33', slNo: 33, adNo: '4123', name: 'Muhammed Rayan. C', parentAddress: 'Abdul Muneer, Chalambadan, Arichol', phone: '9061993780', boarded: false, photo: '' },
-        { id: 's34', slNo: 34, adNo: '4134', name: 'Muhammed Rashad. V', parentAddress: 'Muhammed. V, Vadakkethil (H), Utharani', phone: '9746128282', boarded: false, photo: '' },
-        { id: 's35', slNo: 35, adNo: '4077', name: 'Dilshan Ali. S.K', parentAddress: 'Hiyathali. SK, Shekpara, Minapur', phone: '9747413590', boarded: false, photo: '' },
-        { id: 's36', slNo: 36, adNo: '4103', name: 'Muhammed Razin. V', parentAddress: 'Musthafa. V, Vadakkethil (H), Utharani', phone: '7034622895', boarded: false, photo: '' },
-        { id: 's37', slNo: 37, adNo: '4112', name: 'Rithul', parentAddress: 'Ramesh, Parambil (H), Utharani Paramba', phone: '9744625156', boarded: false, photo: '' },
-        { id: 's38', slNo: 38, adNo: '4137', name: 'Muhammed Shahal. K.T', parentAddress: 'Alavikkutty, Keelithodi (H), Utharanipparamba', phone: '7034597519', boarded: false, photo: '' },
-        { id: 's39', slNo: 39, adNo: '4085', name: 'Rahoof Muhammed. P.K', parentAddress: 'Hamsa. P.K, Pangi, Nikadan, Villoor', phone: '9539529834', boarded: false, photo: '' },
-        { id: 's40', slNo: 40, adNo: '4095', name: 'Naznin. K.K', parentAddress: 'Abdul Majeed, Kuttikkadan (H), Valiyaparamba', phone: '8281796577', boarded: false, photo: '' },
-        { id: 's41', slNo: 41, adNo: '4118', name: 'Kadheeja Ratheeda. T.P', parentAddress: 'Thouthath, Thottampally West, Villoor', phone: '8137042771', boarded: false, photo: '' },
-        { id: 's42', slNo: 42, adNo: '4315', name: 'Muhammed Mishab Kuniyil', parentAddress: 'Ali Hassan Kuniyil, Kuniyil (H), Puthur', phone: '9846123186', boarded: false, photo: '' },
-        { id: 's43', slNo: 43, adNo: '4211', name: 'Muhammed Finan', parentAddress: 'വിലാസം ചേർത്തിട്ടില്ല', phone: '6282335032', boarded: false, photo: '' },
-        { id: 's44', slNo: 44, adNo: '4181', name: 'Muhammed Shazil. P', parentAddress: 'Basheer, Papalli, Valiyaparambu', phone: '9556737611', boarded: false, photo: '' }
+        { id: 's1', slNo: 1, adNo: '4408', name: 'Zalfa Selin', parentAddress: 'Sajeer. V, Vadakkedil (H), Udaraniparamba', phone: '9539767936', teacher: 'അനുഷ', boarded: false, photo: '' },
+        { id: 's2', slNo: 2, adNo: '4399', name: 'Safiya Sumbul', parentAddress: 'Suhail Ahammed, Thekkupuravan Thazhan Kunnath (H), Arichol', phone: '8113925700', teacher: 'അനുഷ', boarded: false, photo: '' },
+        { id: 's3', slNo: 3, adNo: '4081', name: 'Raifa. P', parentAddress: 'Haris, Pattambi (H), Puthur (PO), Valiyaparamb', phone: '9847167830', teacher: 'അനുഷ', boarded: false, photo: '' },
+        { id: 's4', slNo: 4, adNo: '4105', name: 'Sridh. K.P', parentAddress: 'Dinesh, Kuttikattuparambil (H), Villoor', phone: '8943995516', teacher: 'അനുഷ', boarded: false, photo: '' },
+        { id: 's5', slNo: 5, adNo: '4407', name: 'Hayan Siraj', parentAddress: 'Sirajudheen. V, Vadakkethil (H), Valiyaparamba, Puthur', phone: '8848551529', teacher: 'അനുഷ', boarded: false, photo: '' },
+        { id: 's6', slNo: 6, adNo: '4087', name: 'Hadi Mahmood', parentAddress: 'Shoukathali. T, Thoombath (H), Arichol', phone: '6282029750', teacher: 'അനുഷ', boarded: false, photo: '' },
+        { id: 's7', slNo: 7, adNo: '4159', name: 'Hiba', parentAddress: 'Abdul Rahman, Valiyaparamba, Puthur (PO)', phone: '9745734768', teacher: 'അനുഷ', boarded: false, photo: '' },
+        { id: 's8', slNo: 8, adNo: '4132', name: 'Anay Krishna', parentAddress: 'Sadheesh, Thoomba Kunnath (H), Othukkungal', phone: '8075487178', teacher: 'ഫസീല', boarded: false, photo: '' },
+        { id: 's9', slNo: 9, adNo: '4406', name: 'Muhammed Anshad', parentAddress: 'Asif, Thettath (H), Kottakkal (PO)', phone: '7293300618', teacher: 'ഫസീല', boarded: false, photo: '' },
+        { id: 's10', slNo: 10, adNo: '4136', name: 'Muhammed Sawad', parentAddress: 'Abdul Rasheed. P, Poolakkal (H), Kottakkal', phone: '9961692520', teacher: 'ഫസീല', boarded: false, photo: '' },
+        { id: 's11', slNo: 11, adNo: '4140', name: 'Zamin Razan', parentAddress: 'Najmudheen. N, Nambiyadath (H), Kottakkal', phone: '9605820217', teacher: 'ഫസീല', boarded: false, photo: '' },
+        { id: 's12', slNo: 12, adNo: '4109', name: 'Faiza Fathima. K', parentAddress: 'Muhammed Faisal, Koonari, Utharani', phone: '9946170817', teacher: 'ഫസീല', boarded: false, photo: '' },
+        { id: 's13', slNo: 13, adNo: '4083', name: 'Akshara', parentAddress: 'Mukesh, Parambil (H), Valiyaparamb', phone: '8086901715', teacher: 'ഫസീല', boarded: false, photo: '' },
+        { id: 's14', slNo: 14, adNo: '4146', name: 'Amna Fathima', parentAddress: 'Shareef, Pilakadan, Valiyaparamb, Puthur (PO)', phone: '8606580354', teacher: 'ഫസീല', boarded: false, photo: '' },
+        { id: 's15', slNo: 15, adNo: '4096', name: 'Devna', parentAddress: 'Dijesh, Kilivayil, Villur, Indianoor', phone: '9633717985', teacher: 'ഹബീബ', boarded: false, photo: '' },
+        { id: 's16', slNo: 16, adNo: '4094', name: 'Najwa Fathima', parentAddress: 'Musthafa. M, Manjakandan (H), Arichol', phone: '9846927379', teacher: 'ഹബീബ', boarded: false, photo: '' },
+        { id: 's17', slNo: 17, adNo: '4108', name: 'Naila Salam', parentAddress: 'Abdu Salam, Kaithavalappil (H), Indianoor (PO)', phone: '9846355845', teacher: 'ഹബീബ', boarded: false, photo: '' },
+        { id: 's18', slNo: 18, adNo: '4107', name: 'Naiza Salam', parentAddress: 'Abdu Salam, Kaithavalappil (H), Indianoor (PO)', phone: '9846355845', teacher: 'ഹബീബ', boarded: false, photo: '' },
+        { id: 's19', slNo: 19, adNo: '4111', name: 'Farha. U', parentAddress: 'Usain, Ulladasheri (H), Villur', phone: '9895687690', teacher: 'ഹബീബ', boarded: false, photo: '' },
+        { id: 's20', slNo: 20, adNo: '4125', name: 'Faza Mehreen', parentAddress: 'Anwar, Kongappalli (H), Valiyaparamba', phone: '8129236042', teacher: 'ഹബീബ', boarded: false, photo: '' },
+        { id: 's21', slNo: 21, adNo: '4313', name: 'Fathima Najs', parentAddress: 'Abdul Jaleel, Cholappurath (H), Parappur (PO)', phone: '9526896565', teacher: 'മുഹ്സിന', boarded: false, photo: '' },
+        { id: 's22', slNo: 22, adNo: '4091', name: 'Fathima Faiha. E.P', parentAddress: 'Muhammed Hayath, Ekramnapparambil, Valiyaparamba', phone: '9544999627', teacher: 'മുഹ്സിന', boarded: false, photo: '' },
+        { id: 's23', slNo: 23, adNo: '4122', name: 'Fathima Faiha. K', parentAddress: 'Fallu. K, Kundil (H), Valiyaparamba', phone: '9562353551', teacher: 'മുഹ്സിന', boarded: false, photo: '' },
+        { id: 's24', slNo: 24, adNo: '4221', name: 'Fathima Razana', parentAddress: 'Jaleel. A, Angathil (H), Palladi, Mankada', phone: '9744014310', teacher: 'മുഹ്സിന', boarded: false, photo: '' },
+        { id: 's25', slNo: 25, adNo: '4314', name: 'Ridha Fathima', parentAddress: 'Rashid. PK, Poolakkundan (H), Villur', phone: '8606129049', teacher: 'മുഹ്സിന', boarded: false, photo: '' },
+        { id: 's26', slNo: 26, adNo: '4116', name: 'Adil Ameen', parentAddress: 'Muneer. P, Pulikkal (H), Villur', phone: '9744243026', teacher: 'മുഹ്സിന', boarded: false, photo: '' },
+        { id: 's27', slNo: 27, adNo: '4119', name: 'Aryan. C', parentAddress: 'Shaji. C, Chalil (H), Villur', phone: '9048823016', teacher: 'അംജദ്', boarded: false, photo: '' },
+        { id: 's28', slNo: 28, adNo: '4133', name: 'Muhammed Ashmal. M.P', parentAddress: 'Ashraf. MP, Maniparamban (H), Valiyaparamb', phone: '6238578394', teacher: 'അംജദ്', boarded: false, photo: '' },
+        { id: 's29', slNo: 29, adNo: '4078', name: 'Muhammed Asmal', parentAddress: 'Alavikkutty. K, Kongappalli (H), Puthur (PO)', phone: '9995095020', teacher: 'അംജദ്', boarded: false, photo: '' },
+        { id: 's30', slNo: 30, adNo: '4098', name: 'Muhammed Adham', parentAddress: 'Abdul Salam. K, Karuvakkottil (H), Arichol, Puthur (PO)', phone: '9895200007', teacher: 'അംജദ്', boarded: false, photo: '' },
+        { id: 's31', slNo: 31, adNo: '4113', name: 'Muhammed Zayan. K.V', parentAddress: 'Muhammed Rafi, Kaithavalappil (H), Villur, Indianoor (PO)', phone: '8893001007', teacher: 'അംജദ്', boarded: false, photo: '' },
+        { id: 's32', slNo: 32, adNo: '4143', name: 'Muhammed Shaheem. O.P', parentAddress: 'Shihab. OP, Odayappuram, Villur, Indianoor', phone: '9567050655', teacher: 'അംജദ്', boarded: false, photo: '' },
+        { id: 's33', slNo: 33, adNo: '4123', name: 'Muhammed Rayan. C', parentAddress: 'Abdul Muneer, Chalambadan, Arichol', phone: '9061993780', teacher: 'നൂറിക്ഷ', boarded: false, photo: '' },
+        { id: 's34', slNo: 34, adNo: '4134', name: 'Muhammed Rashad. V', parentAddress: 'Muhammed. V, Vadakkethil (H), Utharani', phone: '9746128282', teacher: 'നൂറിക്ഷ', boarded: false, photo: '' },
+        { id: 's35', slNo: 35, adNo: '4077', name: 'Dilshan Ali. S.K', parentAddress: 'Hiyathali. SK, Shekpara, Minapur', phone: '9747413590', teacher: 'നൂറിക്ഷ', boarded: false, photo: '' },
+        { id: 's36', slNo: 36, adNo: '4103', name: 'Muhammed Razin. V', parentAddress: 'Musthafa. V, Vadakkethil (H), Utharani', phone: '7034622895', teacher: 'നൂറിക്ഷ', boarded: false, photo: '' },
+        { id: 's37', slNo: 37, adNo: '4112', name: 'Rithul', parentAddress: 'Ramesh, Parambil (H), Utharani Paramba', phone: '9744625156', teacher: 'നൂറിക്ഷ', boarded: false, photo: '' },
+        { id: 's38', slNo: 38, adNo: '4137', name: 'Muhammed Shahal. K.T', parentAddress: 'Alavikkutty, Keelithodi (H), Utharanipparamba', phone: '7034597519', teacher: 'നൂറിക്ഷ', boarded: false, photo: '' },
+        { id: 's39', slNo: 39, adNo: '4085', name: 'Rahoof Muhammed. P.K', parentAddress: 'Hamsa. P.K, Pangi, Nikadan, Villoor', phone: '9539529834', teacher: 'സാജ', boarded: false, photo: '' },
+        { id: 's40', slNo: 40, adNo: '4095', name: 'Naznin. K.K', parentAddress: 'Abdul Majeed, Kuttikkadan (H), Valiyaparamba', phone: '8281796577', teacher: 'സാജ', boarded: false, photo: '' },
+        { id: 's41', slNo: 41, adNo: '4118', name: 'Kadheeja Ratheeda. T.P', parentAddress: 'Thouthath, Thottampally West, Villoor', phone: '8137042771', teacher: 'സാജ', boarded: false, photo: '' },
+        { id: 's42', slNo: 42, adNo: '4315', name: 'Muhammed Mishab Kuniyil', parentAddress: 'Ali Hassan Kuniyil, Kuniyil (H), Puthur', phone: '9846123186', teacher: 'സാജ', boarded: false, photo: '' },
+        { id: 's43', slNo: 43, adNo: '4211', name: 'Muhammed Finan', parentAddress: 'വിലാസം ചേർത്തിട്ടില്ല', phone: '6282335032', teacher: 'സാജ', boarded: false, photo: '' },
+        { id: 's44', slNo: 44, adNo: '4181', name: 'Muhammed Shazil. P', parentAddress: 'Basheer, Papalli, Valiyaparambu', phone: '9556737611', teacher: 'സാജ', boarded: false, photo: '' }
       ];
 
       const DEFAULT_TEACHERS = [];
@@ -668,6 +696,7 @@
         activeTab: 'overview',
         phaseFilter: 'all',
         searchQuery: '',
+        teacherFilter: 'all',
         activities: DEFAULT_ACTIVITIES,
         students: DEFAULT_STUDENTS,
         teachers: DEFAULT_TEACHERS,
@@ -892,16 +921,35 @@
       });
 
       // Students & Photos rendering
+      function renderTeacherFilterBar() {
+        const bar = document.getElementById('teacher-filter-bar');
+        if (!bar) return;
+        const allActive = state.teacherFilter === 'all';
+        let btns = `<button type="button" data-teacher-filter="all" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${allActive ? 'bg-emerald-700 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50'}">എല്ലാവരും (${state.students.length})</button>`;
+        TEACHERS.forEach(t => {
+          const group = state.students.filter(s => s.teacher === t);
+          const boardedCount = group.filter(s => s.boarded).length;
+          const active = state.teacherFilter === t;
+          btns += `<button type="button" data-teacher-filter="${t}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${active ? 'bg-emerald-700 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50'}">👩‍🏫 ${t} (${group.length}${boardedCount ? ' • ✅' + boardedCount : ''})</button>`;
+        });
+        bar.innerHTML = btns;
+      }
+
       function renderStudents() {
+        renderTeacherFilterBar();
         const grid = document.getElementById('students-grid');
         const gallery = document.getElementById('photo-gallery');
         const q = state.searchQuery.toLowerCase();
-        const filtered = state.students.filter(s =>
-          s.name.toLowerCase().includes(q) ||
-          (s.adNo && s.adNo.toLowerCase().includes(q)) ||
-          (s.parentAddress && s.parentAddress.toLowerCase().includes(q)) ||
-          (s.phone && s.phone.includes(q))
-        );
+        const filtered = state.students.filter(s => {
+          const matchTeacher = state.teacherFilter === 'all' || s.teacher === state.teacherFilter;
+          const matchQ = !q ||
+            s.name.toLowerCase().includes(q) ||
+            (s.adNo && s.adNo.toLowerCase().includes(q)) ||
+            (s.parentAddress && s.parentAddress.toLowerCase().includes(q)) ||
+            (s.phone && s.phone.includes(q)) ||
+            (s.teacher && s.teacher.toLowerCase().includes(q));
+          return matchTeacher && matchQ;
+        });
 
         if (filtered.length === 0) {
           grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 bg-white rounded-3xl p-8 text-center border border-dashed border-slate-300 text-slate-500 text-sm">കുട്ടികളെ കണ്ടെത്തിയില്ല. മുകളിലെ ഫോം ഉപയോഗിച്ച് പുതിയ കുട്ടികളെ ചേർക്കുക.</div>`;
@@ -932,9 +980,14 @@
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                <button type="button" data-toggle-boarded="${stu.id}" class="px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${stu.boarded ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-800'}">
-                  ${stu.boarded ? '✅ ബസ്സിൽ കയറി' : '⏳ കാത്തിരിക്കുന്നു'}
-                </button>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" data-toggle-boarded="${stu.id}" class="px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${stu.boarded ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-50 text-amber-800'}">
+                    ${stu.boarded ? '✅ ബസ്സിൽ കയറി' : '⏳ കാത്തിരിക്കുന്നു'}
+                  </button>
+                  <select data-change-teacher="${stu.id}" aria-label="ടീച്ചർ ഗ്രൂപ്പ്" class="px-2 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 text-xs font-bold border border-indigo-100 focus:outline-none cursor-pointer">
+                    ${TEACHERS.map(t => `<option value="${t}" ${stu.teacher === t ? 'selected' : ''}>👩‍🏫 ${t}</option>`).join('')}
+                  </select>
+                </div>
 
                 <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer transition">
                   <i data-lucide="camera" class="w-3.5 h-3.5"></i>
@@ -976,6 +1029,7 @@
         const adNo = document.getElementById('stu-adno').value.trim();
         const parentAddress = document.getElementById('stu-parent').value.trim();
         const phone = document.getElementById('stu-phone').value.trim();
+        const teacher = document.getElementById('stu-teacher').value;
         const fileInput = document.getElementById('stu-photo-input');
         if (!name) return;
 
@@ -983,7 +1037,7 @@
         const addRecord = (photoData) => {
           state.students.unshift({
             id: 'stu_' + Date.now(),
-            slNo: nextSl, adNo, name, parentAddress, phone, boarded: true, photo: photoData || ''
+            slNo: nextSl, adNo, name, parentAddress, phone, teacher, boarded: true, photo: photoData || ''
           });
           saveState();
           renderStudents();
@@ -1021,7 +1075,26 @@
         }
       });
 
+      document.getElementById('teacher-filter-bar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-teacher-filter]');
+        if (btn) {
+          state.teacherFilter = btn.dataset.teacherFilter;
+          renderStudents();
+        }
+      });
+
       document.getElementById('students-grid').addEventListener('change', (e) => {
+        const teacherSel = e.target.closest('[data-change-teacher]');
+        if (teacherSel) {
+          const stu = state.students.find(s => s.id === teacherSel.dataset.changeTeacher);
+          if (stu) {
+            stu.teacher = teacherSel.value;
+            saveState();
+            renderStudents();
+            showToast(`${stu.name}-നെ ${stu.teacher} ടീച്ചറുടെ ഗ്രൂപ്പിലേക്ക് മാറ്റി`);
+          }
+          return;
+        }
         const fileInput = e.target.closest('[data-upload-stu]');
         if (fileInput && fileInput.files && fileInput.files[0]) {
           const id = fileInput.dataset.uploadStu;
